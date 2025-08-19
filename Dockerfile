@@ -17,5 +17,5 @@ COPY . .
 EXPOSE 3000
 
 # Run the application inside the container (Run time command)
-CMD ["node", "index.js"]
+CMD ["npm", "run", "dev"]
 
