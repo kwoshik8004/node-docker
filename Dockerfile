@@ -4,6 +4,9 @@ FROM node:18
 # Set the working directory inside the container
 WORKDIR /app
 
+# Environment variables
+ENV PORT=3000
+
 # Copy the file 'package.json' into the '/app' directory
 COPY package.json .
 
@@ -14,7 +17,7 @@ RUN npm install
 COPY . .
 
 # Expose port 3000 for the app
-EXPOSE 3000
+EXPOSE $PORT
 
 # Run the application inside the container (Run time command)
 CMD ["npm", "run", "dev"]
