@@ -17,5 +17,5 @@ COPY . .
 EXPOSE $PORT
 
 # Run the application inside the container (Run time command)
-CMD ["npm", "run", "dev"]
+CMD ["node", "index.js"]
 
