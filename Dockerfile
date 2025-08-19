@@ -8,7 +8,12 @@ WORKDIR /app
 COPY package.json .
 
 # Installing the dependencies inside the image (Build time command) 
-RUN npm install
+
+ARG NODE_ENV 
+RUN if [ "$NODE_ENV" = "development" ]; \
+      then npm install; \
+      else npm install --only=production; \
+      fi
 
 # Copy the rest of directory into the '/app' directory
 COPY . .
