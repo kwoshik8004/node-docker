@@ -1,10 +1,21 @@
 require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
+const session = require("express-session");
+const redis = require("redis");
 
 const username = encodeURIComponent(process.env.DATABASE_USERNAME);
 const password = encodeURIComponent(process.env.DATABASE_PASSWORD);
 const db_port = encodeURIComponent(process.env.MONGO_PORT);
+const redis_port = encodeURIComponent(process.env.REDIS_PORT);
+const session_secret = encodeURIComponent(process.env.SESSION_SECRET);
+
+let RedisStore = require("connect-redis")(session);
+let redisClient = redis.createClient({
+  host: "redis",
+  port: `${redis_port}`,
+});
 
 const postRouter = require("./routes/postRoutes");
 const userRouter = require("./routes/userRoutes");
@@ -24,6 +35,21 @@ const connectWithRetry = () => {
 };
 
 connectWithRetry();
+
+app.use(
+  session({
+    store: new RedisStore({ client: redisClient }),
+    secret: `${session_secret}`,
+    cookie: {
+      secure: false,
+      resave: false,
+      saveUninitialized: false,
+      httpOnly: true,
+      maxAge: 60000,
+    },
+  }),
+);
+
 app.use(express.json());
 app.get("/", (req, res) => {
   res.send("<h2>Hello Docker!!</h2>");
