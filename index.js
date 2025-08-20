@@ -10,7 +10,7 @@ const app = express();
 
 mongoose
   .connect(
-    "mongodb://${username}:${password}@mongo:${db_port}/?authSource=admin",
+    `mongodb://${username}:${password}@mongo:${db_port}/?authSource=admin`,
   )
   .then(() => console.log("successfully connected to DB"))
   .catch((e) => console.log(e));
