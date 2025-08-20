@@ -5,6 +5,8 @@ services:
       - ./.env
     ports:
       - "$NODE_PORT:$NODE_PORT"
+    depends_on:
+      - mongo
 
   mongo:
     image: mongo:4.4

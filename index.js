@@ -8,12 +8,19 @@ const db_port = encodeURIComponent(process.env.MONGO_PORT);
 
 const app = express();
 
-mongoose
-  .connect(
-    `mongodb://${username}:${password}@mongo:${db_port}/?authSource=admin`,
-  )
-  .then(() => console.log("successfully connected to DB"))
-  .catch((e) => console.log(e));
+const connectWithRetry = () => {
+  mongoose
+    .connect(
+      `mongodb://${username}:${password}@mongo:${db_port}/?authSource=admin`,
+    )
+    .then(() => console.log("successfully connected to DB"))
+    .catch((e) => {
+      console.log(e);
+      setTimeout(connectWithRetry, 5000);
+    });
+};
+
+connectWithRetry();
 
 app.get("/", (req, res) => {
   res.send("<h2>Hello Docker!!</h2>");
