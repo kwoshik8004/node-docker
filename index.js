@@ -36,6 +36,7 @@ const connectWithRetry = () => {
 
 connectWithRetry();
 
+app.enable("trust proxy");
 app.use(
   session({
     store: new RedisStore({ client: redisClient }),
@@ -53,6 +54,7 @@ app.use(
 app.use(express.json());
 app.get("/api/v1", (req, res) => {
   res.send("<h2>Hello Docker!!</h2>");
+  console.log("BINGO!");
 });
 
 //localhost:3000/posts
