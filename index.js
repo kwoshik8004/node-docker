@@ -51,15 +51,15 @@ app.use(
 );
 
 app.use(express.json());
-app.get("/", (req, res) => {
+app.get("/api/v1", (req, res) => {
   res.send("<h2>Hello Docker!!</h2>");
 });
 
 //localhost:3000/posts
-app.use("/posts", postRouter);
+app.use("/api/v1/posts", postRouter);
 
 //localhost:3000/users
-app.use("/users", userRouter);
+app.use("/api/v1/users", userRouter);
 
 const port = process.env.PORT || 3000;
 

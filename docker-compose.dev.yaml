@@ -1,9 +1,17 @@
 services:
+  nginx:
+    ports:
+      - "3000:80"
+    networks:
+      - default
+  
   node-app:
     build:
       context: .
       args:
         NODE_ENV: development
+    networks:
+      - default
     volumes:
       - ./:/app
       - /app/node_modules
@@ -15,7 +23,12 @@ services:
     command: npm run dev
 
   mongo:
+    networks:
+      - default
     environment:
       - MONGO_INITDB_ROOT_USERNAME=$DATABASE_USERNAME
       - MONGO_INITDB_ROOT_PASSWORD=$DATABASE_PASSWORD
+
+networks:
+  default:
 
